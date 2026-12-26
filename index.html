@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vin</title>
+    <title>Saperavi Natural • Budăi, Orhei</title>
     <style>
         body {
             margin: 0;
@@ -69,13 +69,13 @@
 </head>
 <body>
     <div class="card">
-        <h1>Vin</h1>
+        <h1>Saperavi</h1>
         <p>Vă mulțumim că apreciați munca și tradiția din spatele acestui vin natural Saperavi, produs fără conservanți chiar la noi acasă. Savurați acest vin alături de oameni dragi.</p>
         <p class="salut"><strong>Sănătate și noroc!</strong></p>
         
-        <button class="btn-muzica" id="playBtn" onclick="toggleMuzica()">🎵 Pornește muzica</button>
+        <button class="btn-muzica" id="playBtn" onclick="toggleMuzica(event)">🎵 Pornește muzica</button>
         
-        <audio id="audioPlayer" loop>
+        <audio id="audioPlayer" autoplay loop>
             <source src="muzica.mp3" type="audio/mpeg">
         </audio>
     </div>
@@ -84,7 +84,30 @@
         var audio = document.getElementById("audioPlayer");
         var btn = document.getElementById("playBtn");
 
-        function toggleMuzica() {
+        function pornesteAutomat() {
+            audio.play().then(function() {
+                btn.innerHTML = "⏸ Oprește muzica";
+            }).catch(function() {
+                // Dacă telefonul blochează pornirea automată, pornește la prima atingere pe ecran
+                document.addEventListener("click", function() {
+                    if (audio.paused) {
+                        audio.play();
+                        btn.innerHTML = "⏸ Oprește muzica";
+                    }
+                }, { once: true });
+                document.addEventListener("touchstart", function() {
+                    if (audio.paused) {
+                        audio.play();
+                        btn.innerHTML = "⏸ Oprește muzica";
+                    }
+                }, { once: true });
+            });
+        }
+
+        window.addEventListener("load", pornesteAutomat);
+
+        function toggleMuzica(event) {
+            event.stopPropagation();
             if (audio.paused) {
                 audio.play();
                 btn.innerHTML = "⏸ Oprește muzica";
