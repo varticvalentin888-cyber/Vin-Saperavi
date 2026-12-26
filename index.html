@@ -73,10 +73,10 @@
         <p>Vă mulțumim că apreciați munca și tradiția din spatele acestui Saperavi natural, produs fără conservanți chiar la noi acasă. Savurați acest vin alături de oameni dragi.</p>
         <p class="salut"><strong>Sănătate și noroc!</strong></p>
         
-        <button class="btn-muzica" id="playBtn" onclick="toggleMuzica()">🎵 Pornește muzica</button>
+        <button class="btn-muzică" id="playBtn" onclick="toggleMuzică()">🎵 Pornește muzica</button>
         
         <audio id="audioPlayer" loop>
-            <source src="muzica.mp3" type="audio/mpeg">
+            <source src="muzică.mp3" type="audio/mpeg">
         </audio>
     </div>
 
@@ -84,7 +84,7 @@
         var audio = document.getElementById("audioPlayer");
         var btn = document.getElementById("playBtn");
 
-        function toggleMuzica() {
+        function toggleMuzică() {
             if (audio.paused) {
                 audio.play();
                 btn.innerHTML = "⏸ Oprește muzica";
